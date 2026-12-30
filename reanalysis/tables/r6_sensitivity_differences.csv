@@ -1,0 +1,5 @@
+analysis,metric,minus_reference,ci_lo,ci_hi
+"no pre-selection, fold-wise caps (28 features)",accuracy,-0.009744779582366591,-0.03809948979591845,0.01909422068949762
+"no pre-selection, fold-wise caps (28 features)",auc,-0.005617201426024954,-0.01629405498860337,0.004860770247512859
+"transcript only, no pre-selection (20 features)",accuracy,-0.007888631090487241,-0.0440851912744632,0.028236958934517175
+"transcript only, no pre-selection (20 features)",auc,-0.01299242424242425,-0.03649515138252429,0.011359938411340195

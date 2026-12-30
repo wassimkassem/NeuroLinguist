@@ -33,3 +33,6 @@ Thumbs.db
 tmp/
 uploads/
 neurolinguist_uploads/
+
+# ---- Aggregate result tables of the 2026 re-evaluation (no participant data) ----
+!reanalysis/tables/*.csv

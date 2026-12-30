@@ -1,0 +1,5 @@
+setting,threshold,accuracy,macro_f1,auc,TN,FP,FN,TP,correct_cookie,n_cookie,correct_noncookie,n_noncookie,noncookie_pred_control
+"submitted protocol: simple average, train only, t=0.50",0.5,0.8879310344827587,0.8144456749107911,0.91875,15,5,8,88,33,43,70,73,0
+"submitted protocol: routed, train only, val-tuned threshold",0.74,0.8362068965517241,0.7612393023507746,0.8791666666666667,16,4,15,81,27,43,70,73,0
+"submitted protocol: routed, train+val, val-tuned threshold",0.74,0.853448275862069,0.780082524813204,0.8848958333333333,16,4,13,83,29,43,70,73,0
+"submitted protocol: routed, train+val, t=0.50",0.5,0.896551724137931,0.81875,0.8848958333333333,14,6,6,90,34,43,70,73,0

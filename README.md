@@ -4,7 +4,7 @@
 
 ### AI-Based Alzheimer's Detection through Multi-Modal Speech Analysis
 
-**92.2% accuracy** on the DementiaBank Pitt Corpus — beating the published 88% benchmark — using a task-routed ensemble of hand-crafted acoustic, linguistic, and semantic features, deployed as an interpretable web application.
+An interpretable speech pipeline for Alzheimer's dementia detection, evaluated on the DementiaBank Pitt Corpus. On the Cookie-Theft task it reaches a ROC-AUC of **0.80** and an accuracy of **0.71** under repeated participant-grouped cross-validation. An earlier headline figure of 92.2% has been withdrawn; see [Key Results](#key-results).
 
 [Demo Video](https://youtu.be/Ef0dQhjh0Vk) · [Report](docs/NeuroLinguist_Final_Report.pdf) · [How to Run](#-running-the-web-app)
 
@@ -16,7 +16,7 @@
 
 ## Overview
 
-NeuroLinguist screens for cognitive decline from a single speech sample. It mirrors the way a clinician listens — *what* is said, *how* it's said, and whether it *makes sense* — by extracting 32 features across four modalities from a transcript (and optional audio), then routing the sample to a task-specific ensemble of classifiers.
+NeuroLinguist screens for cognitive decline from a single speech sample. It mirrors the way a clinician listens — *what* is said, *how* it's said, and whether it *makes sense* — by extracting features across four modalities from a transcript (and optional audio), then routing the sample to a task-specific ensemble of classifiers.
 
 It was built as a final-year capstone (EECE 502) at the **American University of Beirut**.
 
@@ -35,27 +35,24 @@ It was built as a final-year capstone (EECE 502) at the **American University of
 
 ## Key Results
 
-The headline model is a **task-routed ensemble**: samples from the *Cookie Theft* picture-description task and the non-cookie tasks (recall, fluency, sentence) are routed to separate specialist ensembles, each combining Logistic Regression, SVM, Random Forest, and XGBoost.
+The first version of this project reported 92.2% accuracy for a task-routed ensemble on a single test split of all four tasks. A re-evaluation showed that this figure mostly reflects how the corpus was collected: 176 of 180 control recordings are Cookie-Theft descriptions, while 99.4% of the recordings from the other tasks come from the dementia group. A classifier that sees only the task label already reaches a balanced accuracy of 0.85, and task routing adds nothing when both models are trained on the same data. The 92.2% figure could not be reproduced and is withdrawn.
 
-| Pipeline | Accuracy | F1 (macro) | ROC-AUC |
+When only recordings of the same task are compared, the ROC-AUC of the pooled model falls from 0.936 to 0.804. The same sample composition appears in three published studies that report 88% to 92% on this corpus. Rebuilding it with interpretable transcript features shows that pooling the tasks raises ROC-AUC by 0.161, while letting participants appear in both training and test data adds 0.002.
+
+Current results, all from participant-grouped five-fold cross-validation with 95% participant-cluster bootstrap intervals:
+
+| Evaluation | Accuracy | Balanced accuracy | ROC-AUC |
 |----------|:--------:|:----------:|:-------:|
-| Baseline (best single model) | 87.9% | 0.816 | 0.902 |
-| BERT multimodal fusion | 86.2% | 0.783 | 0.906 |
-| Enhanced XGBoost (32 features) | 88.8% | 0.800 | 0.913 |
-| Weighted-confidence ensemble | 90.5% | 0.843 | 0.881 |
-| **Task-routed ensemble (final)** | **92.2%** | **0.855** | **0.883** |
+| **Cookie-Theft only, 23 features** (431 recordings) | **0.714** [0.656, 0.773] | 0.709 | **0.799** [0.744, 0.854] |
+| Cookie-Theft, control vs probable or possible AD (386) | 0.754 [0.698, 0.808] | 0.754 | 0.840 [0.789, 0.885] |
+| All tasks pooled, single model (1,107) | 0.886 [0.863, 0.907] | 0.859 | 0.936 |
+| All tasks pooled, task label only, no speech features | 0.766 [0.748, 0.784] | 0.851 | 0.844 |
 
-> **Benchmark:** the comparable published result (Sarawgi et al. / the widely-cited Pitt Corpus baseline) reaches ~88%. NeuroLinguist's task-routed ensemble exceeds it.
+The pooled rows are shown to document the confound, not as a performance claim. No external validation has been done. Code, tables and a full report are in [`reanalysis/`](reanalysis/REPORT.md). To check a classifier of your own for this kind of confounding, use [`confound_audit.py`](reanalysis/confound_audit.py).
 
-<div align="center">
+The report, poster and slides in `docs/` and the files in `results/` are the original capstone versions and still show the earlier figures.
 
-![Model comparison](assets/4_model_comparison_bars.png)
-
-</div>
-
-### One lesson worth highlighting
-
-We fine-tuned **BERT** as a multimodal deep-learning baseline. It reached ~85% — **below** the 92.2% of the engineered-feature ensemble. On a small clinical dataset (~1,100 samples), carefully designed hand-crafted features beat a large pretrained transformer. The BERT experiment is preserved in `scripts/modeling/04_bert_multimodal.py` as a documented, evidence-based dead-end rather than removed — it's part of the story of how the final design was chosen.
+The BERT experiment in `scripts/modeling/04_bert_multimodal.py` was scored on the same pooled split and has not been re-evaluated, so no comparison with it is claimed here.
 
 ---
 
@@ -96,7 +93,7 @@ The web app's feature extraction is written to mirror the training scripts line-
 - **Semantic (Sentence-BERT):** semantic coherence, information-unit coverage, story-recall similarity, global semantic drift — plus task-normalized (z-scored) variants.
 - **Disfluency biomarkers:** filler rate, unfilled-pause rate, revision rate, fragment rate, utterance rate, words-per-utterance, word count.
 
-The single strongest separator is **information-unit coverage** (Cohen's *d* ≈ +2.0) — how much of the expected visual scene the speaker actually describes.
+The strongest feature on Cookie-Theft is **information-unit coverage** (Cohen's *d* = −1.13, dementia minus control): how much of the expected visual scene the speaker describes. It is zero by definition on the other tasks, so on pooled data it encodes the task.
 
 ---
 
@@ -163,9 +160,9 @@ python scripts/feature_extraction/extract_semantic_features.py
 python scripts/feature_extraction/clean_and_merge_features.py
 
 # 3. Train & evaluate (numbered in order)
-python scripts/modeling/01_prepare_data.py        # participant-level split (no leakage)
+python scripts/modeling/01_prepare_data.py        # participant-level split (first version)
 python scripts/modeling/02_train_baselines.py
-python scripts/modeling/07_max_accuracy.py        # task-routed ensemble (final)
+python scripts/modeling/07_max_accuracy.py        # task-routed ensemble (first version, superseded by reanalysis/)
 python scripts/modeling/09_shap_analysis.py
 python scripts/modeling/10_export_models.py        # → app/models/
 ```

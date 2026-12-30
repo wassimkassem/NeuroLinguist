@@ -1,0 +1,9 @@
+task_folder,group,n,silent,pct
+cookie,control,176,21,11.931818181818182
+cookie,dementia,255,25,9.803921568627452
+fluency,control,2,0,0.0
+fluency,dementia,208,0,0.0
+recall,control,1,1,100.0
+recall,dementia,234,83,35.47008547008547
+sentence,control,1,0,0.0
+sentence,dementia,230,6,2.608695652173913
