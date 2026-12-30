@@ -36,5 +36,3 @@ The DementiaBank data-use agreement does not allow redistribution. To re-run, pl
 Create `results/` and `.cache/` beside `data_in/`, start Jupyter in `results/`, and run the notebook from top to bottom. Allow at least half an hour on two CPU cores. In sections 10 and 12, set the paths to `confound_audit.py` and `make_figures.py`.
 
 Environment: Python 3.13.18, scikit-learn 1.9.1, XGBoost 3.5.0, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, matplotlib. Random seeds are fixed in the code.
-
-The evaluation and plotting code was written with Claude (Anthropic); see the declaration in the paper.

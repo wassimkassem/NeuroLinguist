@@ -2,7 +2,7 @@
 
 Run from the folder that holds the result tables (r1_*.csv ... r8_*.csv, e0_task_by_group.csv).
 Fig. 5a also needs the out-of-fold predictions r1_cookie_oof.npz in ../.cache (or $CS_WORKDIR/.cache),
-which the evaluation notebook writes. This code was written with Claude (Anthropic); see the paper's declaration.
+which the evaluation notebook writes.
 """
 import os, sys, numpy as np, pandas as pd
 import matplotlib; matplotlib.use('Agg')

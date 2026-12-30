@@ -12,7 +12,7 @@ Example
   python confound_audit.py predictions.csv --label y --prob p --participant id --categorical task sex --numeric age --tolerance 3
 
 The confounder-only baseline is a class-weighted logistic regression evaluated with participant-grouped five-fold
-cross-validation. Written with Claude (Anthropic); see the declaration in the paper.
+cross-validation.
 """
 import argparse
 import numpy as np
